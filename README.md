@@ -9,11 +9,11 @@ Centaur can install, uninstall, update, sync scripts and automatically remove un
 
 ## How it works
 
-Centaur uses a special script file called a `.centaur` file. A `.centaur file` is just a sequence of bash commands to install a package. Inspired by portage's ebuilds, these files turn centaur into a compile-based package manager. I've designed the syntax of these files to be as easy to create and use as possible and what better way of doing this than parsing bash (which so many people know already).
+Centaur uses a special script file called a `.centaur` file. A `.centaur` file is just a sequence of bash commands to install a package. Inspired by portage's ebuilds, these files turn centaur into a compile-based package manager. I've designed the syntax of these files to be as easy to create and use as possible and what better way of doing this than parsing bash (which so many people know already).
 
 To install a package, the parser first checks for any dependencies that need to be installed first by parsing the meta section of the `.centaur` file. It this parses the install block and runs the commands to install the package. After installation, the package is added to the database alongside it's dependencies and if it was pulled in by a parent.
 
-To uninstall, centaur checks for any dependency conflicts before parsing the uninstall section of the `.centaur` file.
+To uninstall, centaur checks for any dependency conflicts before removing all valid files and directories present in the manifest file generated.
 
 For more information about how the other functions work, [Read the wiki](https://github.com/Chiron8/centaur/wiki) or look at the code yourself!
 
